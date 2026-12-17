@@ -2,7 +2,7 @@
 
 - **Event:** Agents on Open Rails Hackathon, Loops House × Celo Core Co.
 - **Event page:** https://www.loops.house/agents-on-open-rails
-- **Builder:** Pintu Kumar, enrolled. **Attribution tag: `celo_a0202d2af02f`** (issued at enrolment).
+- **Builder:** the maintainer, enrolled. **Attribution tag: `celo_a0202d2af02f`** (issued at enrolment).
 - **Deadline (registration AND submission): Mon 9 Nov 2026, 09:00 GMT = 14:30 IST.** Winners announced Fri 13 Nov 2026.
 - **Date checked for everything below: Sunday 8 Nov 2026.**
 - Anything not confirmed from a source is marked **UNVERIFIED**. Nothing in this file is implementation code.
@@ -14,7 +14,7 @@
 A *valid* (not necessarily competitive) entry needs, in this order:
 
 1. A **public GitHub repo** that exists at registration/judging time (create it first thing Monday).
-2. An **agent wallet on Celo mainnet, funded** — this is the critical path (see §5). Pintu has **no EVM wallet and no crypto at all** today.
+2. An **agent wallet on Celo mainnet, funded** — this is the critical path (see §5). the maintainer has **no EVM wallet and no crypto at all** today.
 3. An **ERC-8004 Agent ID** registered on Celo mainnet — required for *every* track; "your project will only be valid with an ERC-8004 identity."
 4. The **attribution tag wired into the transaction-building code before the first transaction** — it cannot be backfilled; untagged transactions do not count.
 5. For the intended track, **Build with buy**: at least one *real, verified paid call* from the agent into a service it does not control (via `buy` / x402 on Celo mainnet), with the services used and proof of payment stated in the submission.
@@ -66,7 +66,7 @@ You may enter as many tracks as you want; a team can win only one prize per trac
 
 Sources: event page FAQ (above); Celo Docs, Attribution Tags, https://docs.celo.org/build/agents/attribution-tags (checked 8 Nov 2026); SDK repo https://github.com/celo-org/attribution-tags.
 
-- The tag is a short **ERC-8021** code (Pintu's: `celo_a0202d2af02f`) that the app **appends as a suffix to the calldata of every transaction it sends**. The EVM discards trailing calldata bytes, so it never changes execution; off-chain readers use it to credit the transaction to the app.
+- The tag is a short **ERC-8021** code (the maintainer's: `celo_a0202d2af02f`) that the app **appends as a suffix to the calldata of every transaction it sends**. The EVM discards trailing calldata bytes, so it never changes execution; off-chain readers use it to credit the transaction to the app.
 - It goes **in the code that builds and sends transactions** (frontend or agent backend), **not in a smart contract**.
 - **It cannot be added retroactively.** Transactions sent without it cannot be counted. Wire it in *before the first transaction of any kind* — including, ideally, the ERC-8004 registration and any funding/test transfers the agent itself sends.
 - Tooling: npm package **`@celo/attribution-tags`**. Patterns documented by Celo and seen in a live hackathon entry (AR Data Agent, another Open Rails entry, checked 8 Nov 2026 via https://glama.ai/mcp/servers/landingen24h/ar-data-agent):
@@ -87,7 +87,7 @@ Verified from the event page / rules:
 - For Build with buy: submission must **state the services used and provide proof of payment** (e.g. settlement transaction hashes / Celoscan links — the exact format is not prescribed on the public page).
 - Deadline: submit by **Mon 9 Nov 2026, 09:00 GMT (14:30 IST)**; the repo is read by the judging panel, so the README is part of the submission in practice.
 
-**UNVERIFIED — the exact submission form fields for this event.** The public event page does not list the submission form fields, and the submit/playground flow sits behind a Loops House login (this research is signed-out by design, and Pintu's own login is his step). What is known from the Loops House platform pattern in *other* Loops hackathons (public skill files on GitHub for other Loops events, e.g. https://github.com/Gautam5328/codex-hackathon — checked 8 Nov 2026): a Loops "project" is the submission, created/updated with fields **name, tagline, pitch, description, repoUrl, demoUrl, videoUrl, and track/bounty selection**. Treat that field list as **the platform's generic pattern, UNVERIFIED for Agents on Open Rails specifically**. The parent agent should confirm the actual fields in Pintu's logged-in hackathon space on Monday before the build is finalised, because a required field discovered at 14:00 IST would be a deadline risk.
+**UNVERIFIED — the exact submission form fields for this event.** The public event page does not list the submission form fields, and the submit/playground flow sits behind a Loops House login (this research is signed-out by design, and the maintainer's own login is his step). What is known from the Loops House platform pattern in *other* Loops hackathons (public skill files on GitHub for other Loops events, e.g. https://github.com/Gautam5328/codex-hackathon — checked 8 Nov 2026): a Loops "project" is the submission, created/updated with fields **name, tagline, pitch, description, repoUrl, demoUrl, videoUrl, and track/bounty selection**. Treat that field list as **the platform's generic pattern, UNVERIFIED for Agents on Open Rails specifically**. The parent agent should confirm the actual fields in the maintainer's logged-in hackathon space on Monday before the build is finalised, because a required field discovered at 14:00 IST would be a deadline risk.
 
 - **Demo video: no requirement found.** Nothing on the event page requires a demo video. The generic Loops project model has a `videoUrl` field, which suggests video is *supported, probably optional* — **UNVERIFIED for this event**. Do not plan a video as mandatory; if time remains after a valid submission, a short video can only help the human panel.
 - **Demo/live link:** likewise not stated as required on the public page; the generic Loops model has a `demoUrl` field — **UNVERIFIED for this event**. A live URL is cheap insurance if the build produces one naturally (see §4), but do not let deploying a UI eat the morning if the agent + onchain proof is the substance.
@@ -178,7 +178,7 @@ Key token addresses on Celo mainnet (from Celo Docs / agent skill files, checked
 
 ### 3.2 Fee abstraction — the feature that changes the funding plan
 
-Celo implements **CIP-64 fee abstraction at node level** (not paymasters): any EOA can pay gas in an allowlisted ERC-20 (USDm, USDC, USD₮ and others) by setting the transaction's `feeCurrency` field. **viem has native support for this field and is the recommended library**; ethers.js/web3.js do not support it, and Foundry `cast` does not expose it. Practical consequence: a wallet holding *only* a supported stablecoin can still send the ERC-8004 registration — Pintu does not strictly need CELO itself, he needs *something spendable* on Celo mainnet (see §5 for which something is fastest to get).
+Celo implements **CIP-64 fee abstraction at node level** (not paymasters): any EOA can pay gas in an allowlisted ERC-20 (USDm, USDC, USD₮ and others) by setting the transaction's `feeCurrency` field. **viem has native support for this field and is the recommended library**; ethers.js/web3.js do not support it, and Foundry `cast` does not expose it. Practical consequence: a wallet holding *only* a supported stablecoin can still send the ERC-8004 registration — the maintainer does not strictly need CELO itself, he needs *something spendable* on Celo mainnet (see §5 for which something is fastest to get).
 
 ### 3.3 What a few transactions actually cost
 
@@ -199,7 +199,7 @@ Source: Celo Docs, x402: Agent Payments, https://docs.celo.org/build/agents/x402
 - x402 turns HTTP `402 Payment Required` into a payment step: server answers with a price, client signs a stablecoin authorisation, request is retried with payment attached, facilitator settles on-chain.
 - Celo's hosted facilitator: dashboard **x402.celo.org**, payment API **https://api.x402.celo.org** (mainnet). It settles USDC, USD₮, USA₮ (EIP-3009, gasless for buyer and seller) and the six Ripio wFIAT tokens + cNGN (Permit2).
 - Sellers need an **API key** from x402.celo.org for `/settle` (only `/settle` requires it — `/verify` and `/supported` working does *not* mean settlement will). New seller accounts get **20 free mainnet settlements**; after that, each settlement is charged gas at cost + 0.3% of payment value from a prepaid balance.
-- For a Build-with-buy entry, Pintu's agent is the *buyer*, so the facilitator mechanics mostly matter through the buy CLI (§4), which handles signing/settlement itself. The seller-side key is only needed if the build also *charges* for a service.
+- For a Build-with-buy entry, the maintainer's agent is the *buyer*, so the facilitator mechanics mostly matter through the buy CLI (§4), which handles signing/settlement itself. The seller-side key is only needed if the build also *charges* for a service.
 
 ### 3.5 How tagging is normally attached to a Celo transaction (summary)
 
@@ -209,13 +209,13 @@ Already covered in §1.4: ERC-8021 suffix appended to calldata, via `@celo/attri
 
 ## 4. Fastest credible TypeScript stack for a Monday-morning build
 
-Constraint recap: no framework is mandated by the event. The stack below is chosen purely for (a) event-recommended tooling, (b) fewest moving parts before 14:30 IST, (c) Pintu's existing TypeScript fluency.
+Constraint recap: no framework is mandated by the event. The stack below is chosen purely for (a) event-recommended tooling, (b) fewest moving parts before 14:30 IST, (c) the maintainer's existing TypeScript fluency.
 
 ### 4.1 The core: `buy` CLI as the payment engine (Build with buy)
 
 Source: buy docs, https://www.usebuy.ai/docs (v0.8.5, checked 8 Nov 2026); skills at https://github.com/celo-org/buy-skill.
 
-This is the single fastest path to *verified paid calls into services Pintu doesn't control*, which is exactly what the track judges:
+This is the single fastest path to *verified paid calls into services the maintainer doesn't control*, which is exactly what the track judges:
 
 - Install: `npm install -g @celo/buy@0.8.5` (Node.js 22+ required — note: check Monday's Node version first; this is a real, if small, setup risk).
 - **Sandbox first, for free:** `buy --sandbox …` runs the identical flow on Celo Sepolia with test USDC, creates a `sandbox` account automatically, and a gateway faucet funds it (1 test USDC/day/address). Partner routes (`/chainstack`, `/cencori`) are **mainnet only**, but gateway `/v1/…` capabilities are sandbox-testable. Use sandbox to prove the agent logic in the morning without waiting on funding.
@@ -252,33 +252,33 @@ Ordered by kill probability for **Mon 9 Nov, submission 14:30 IST**.
 
 ### 5.1 🔴 FUNDING — the deal-breaker risk
 
-Pintu starts Monday with **no EVM wallet, no CELO, no stablecoins, and (per his profile) no existing crypto exchange account on file**. Two separate balances are needed:
+The maintainer starts Monday with **no EVM wallet, no CELO, no stablecoins, and (per his profile) no existing crypto exchange account on file**. Two separate balances are needed:
 
 | Need | What satisfies it | Amount |
 |---|---|---|
 | ERC-8004 registration gas | CELO, **or** USDm/USDC/USD₮ used as CIP-64 fee currency via viem | < $0.01 of value (§2.4) |
 | Build-with-buy paid calls | **USDC, USD₮ or USA₮ on Celo mainnet** in the buy wallet (gateway sponsors settlement gas; no CELO needed) | Realistically $1–$5 total (calls are $0.001–$0.01 each; minimum purchase sizes dominate) |
 
-Funding routes, fastest first — all checked 8 Nov 2026, none of them pre-verified end-to-end for Pintu:
+Funding routes, fastest first — all checked 8 Nov 2026, none of them pre-verified end-to-end for the maintainer:
 
-1. **Free USA₮ faucet (Google Cloud Web3 × Self) — the only zero-purchase route, and it only solves the buy-calls balance.** The event page and the buy docs both point to it: verify once with Self (government ID, in the Self app, proof is zero-knowledge) and claim real USA₮ on Celo mainnet to the buy wallet's address; then pay with `--token USAT` (default token is USDC; paying in the wrong token is refused *before* signing, so this fails safe). Sources: event page ("Where do I get stablecoins to build with?"); https://www.usebuy.ai/docs ("Get free USA₮ from Google Cloud"). **Risks:** it is Pintu-only (his ID, his phone, his Self app — Muse cannot do this step); one claim per person; the **amount is not stated on either page — UNVERIFIED** (if it is a few cents, it covers only a handful of $0.01 calls); Self verification can snag on document/app issues with no support loop on a Monday morning. It also gives **no CELO and no fee-currency token**, so registration gas still needs route 2 or 3.
+1. **Free USA₮ faucet (Google Cloud Web3 × Self) — the only zero-purchase route, and it only solves the buy-calls balance.** The event page and the buy docs both point to it: verify once with Self (government ID, in the Self app, proof is zero-knowledge) and claim real USA₮ on Celo mainnet to the buy wallet's address; then pay with `--token USAT` (default token is USDC; paying in the wrong token is refused *before* signing, so this fails safe). Sources: event page ("Where do I get stablecoins to build with?"); https://www.usebuy.ai/docs ("Get free USA₮ from Google Cloud"). **Risks:** it is owner-only (his ID, his phone, his Self app — Muse cannot do this step); one claim per person; the **amount is not stated on either page — UNVERIFIED** (if it is a few cents, it covers only a handful of $0.01 calls); Self verification can snag on document/app issues with no support loop on a Monday morning. It also gives **no CELO and no fee-currency token**, so registration gas still needs route 2 or 3.
 2. **Onramp.money (direct-to-wallet CELO/USDC).** Claims: paste any wallet address, pay with local payment methods, KYC ≈ 3 minutes one-time, settles on-chain in minutes, no exchange account (source: https://onramp.money/coins/celo, checked 8 Nov 2026). **UNVERIFIED:** that INR/UPI is offered for a CELO purchase specifically, the minimum INR amount, and that the delivered CELO lands on the *Celo network* (not an ERC-20 representation). Verify all three in the widget *before* paying. If it works as claimed, this is the fastest route to registration gas.
-3. **Indian exchange (CoinDCX etc.).** CoinDCX sells CELO for INR (IMPS deposit; buy from ₹100; source: https://coindcx.com/how-to-buy/celo/, checked 8 Nov 2026). **Risks:** Pintu would need a fresh account + full KYC on Monday morning (time UNVERIFIED, typically the long pole); **whether CoinDCX allows CELO *withdrawal* to an external wallet, and on the native Celo network, is UNVERIFIED** — many Indian exchanges restrict withdrawals. An exchange balance that cannot leave the exchange does not fund anything. Bitget similarly advertises INR/UPI CELO purchases via third-party/P2P with a $5 spot minimum (https://www.BITGET.com/how-to-buy/celo/india) — same KYC + withdrawal-network caveats, all **UNVERIFIED** for this use.
-4. **A person Pintu knows sending a small amount to his new address** — fastest of all if such a person exists and is awake Monday morning; none is known to Muse. (Do not count self-funded sybil wallets as "users" for judging either way — §1.3.)
+3. **Indian exchange (CoinDCX etc.).** CoinDCX sells CELO for INR (IMPS deposit; buy from ₹100; source: https://coindcx.com/how-to-buy/celo/, checked 8 Nov 2026). **Risks:** the maintainer would need a fresh account + full KYC on Monday morning (time UNVERIFIED, typically the long pole); **whether CoinDCX allows CELO *withdrawal* to an external wallet, and on the native Celo network, is UNVERIFIED** — many Indian exchanges restrict withdrawals. An exchange balance that cannot leave the exchange does not fund anything. Bitget similarly advertises INR/UPI CELO purchases via third-party/P2P with a $5 spot minimum (https://www.BITGET.com/how-to-buy/celo/india) — same KYC + withdrawal-network caveats, all **UNVERIFIED** for this use.
+4. **A person the maintainer knows sending a small amount to his new address** — fastest of all if such a person exists and is awake Monday morning; none is known to Muse. (Do not count self-funded sybil wallets as "users" for judging either way — §1.3.)
 
-**Mitigation order for Monday:** (a) create the wallet first thing and get its address; (b) Pintu starts the Self/USA₮ claim *in parallel* with the build (it is his phone step anyway); (c) in parallel, attempt the smallest onramp purchase for registration gas; (d) build and rehearse everything on **buy `--sandbox` (Celo Sepolia, free faucet)** and ERC-8004-on-Sepolia so that the *only* step waiting on money is re-running the same commands on mainnet. If no mainnet balance exists by ~13:00 IST, there is no valid entry — registration and paid calls are both mainnet-only requirements, and no testnet substitute counts.
+**Mitigation order for Monday:** (a) create the wallet first thing and get its address; (b) the maintainer starts the Self/USA₮ claim *in parallel* with the build (it is his phone step anyway); (c) in parallel, attempt the smallest onramp purchase for registration gas; (d) build and rehearse everything on **buy `--sandbox` (Celo Sepolia, free faucet)** and ERC-8004-on-Sepolia so that the *only* step waiting on money is re-running the same commands on mainnet. If no mainnet balance exists by ~13:00 IST, there is no valid entry — registration and paid calls are both mainnet-only requirements, and no testnet substitute counts.
 
 ### 5.2 🟠 Independent-user qualifier (scores, not validity)
 
-Even a perfect technical entry has **zero independent users**: every wallet involved will be Pintu's, created and funded by him on the day — expressly excluded from counting (§1.3). Build with buy says independent users are "a qualifier" and spam calls score nothing. Realistic expectation-setting for Pintu: **plan for a valid submission + Builder Graph/Certify credential + Prezenti track record, not for one of the five $200-ish prizes**, unless an independent person genuinely uses the agent before 14:30 IST (e.g. someone else paying for one real call from their own pre-existing Celo wallet — do not manufacture this).
+Even a perfect technical entry has **zero independent users**: every wallet involved will be the maintainer's, created and funded by him on the day — expressly excluded from counting (§1.3). Build with buy says independent users are "a qualifier" and spam calls score nothing. Realistic expectation-setting for the maintainer: **plan for a valid submission + Builder Graph/Certify credential + Prezenti track record, not for one of the five $200-ish prizes**, unless an independent person genuinely uses the agent before 14:30 IST (e.g. someone else paying for one real call from their own pre-existing Celo wallet — do not manufacture this).
 
 ### 5.3 🟠 Submission-form unknowns
 
-The exact Loops form fields for this event are **UNVERIFIED** (§1.5) because they sit behind Pintu's login. Risks hiding there: a required demo/video URL, a required track selection made *before* building, a required PayTo/Agent-ID field format, or a "public repo at registration" gate that needs the repo linked in the hackathon space *before* any build transaction. **Mitigation:** Monday's first 15 minutes (Pintu-side or supervised): open the hackathon space, create the project with the repo URL + track = Build with buy, and read every field of the submit form before writing code.
+The exact Loops form fields for this event are **UNVERIFIED** (§1.5) because they sit behind the maintainer's login. Risks hiding there: a required demo/video URL, a required track selection made *before* building, a required PayTo/Agent-ID field format, or a "public repo at registration" gate that needs the repo linked in the hackathon space *before* any build transaction. **Mitigation:** Monday's first 15 minutes (the maintainer-side or supervised): open the hackathon space, create the project with the repo URL + track = Build with buy, and read every field of the submit form before writing code.
 
 ### 5.4 🟡 One wallet, two tools (key custody)
 
-The buy wallet's key lives in the OS keychain via `@celo/buy`; the ERC-8004 registration needs the same wallet signing through viem/cast. Whether buy can export its generated key is **UNVERIFIED** (§4.2). If it can't, generate the wallet outside buy and `buy setup --import` it (key via stdin). Getting this backwards costs a re-funding round-trip. Related: the VM this build may run on has no guaranteed OS-keychain behaviour — **UNVERIFIED**; keep the wallet on Pintu's own machine if the keychain misbehaves. A dedicated, low-balance wallet is also the buy docs' own safety advice (payments are irreversible, software is pre-1.0 beta with no external security review — their words).
+The buy wallet's key lives in the OS keychain via `@celo/buy`; the ERC-8004 registration needs the same wallet signing through viem/cast. Whether buy can export its generated key is **UNVERIFIED** (§4.2). If it can't, generate the wallet outside buy and `buy setup --import` it (key via stdin). Getting this backwards costs a re-funding round-trip. Related: the VM this build may run on has no guaranteed OS-keychain behaviour — **UNVERIFIED**; keep the wallet on the maintainer's own machine if the keychain misbehaves. A dedicated, low-balance wallet is also the buy docs' own safety advice (payments are irreversible, software is pre-1.0 beta with no external security review — their words).
 
 ### 5.5 🟡 Order-of-operations traps (all cheap to avoid, fatal if missed)
 
@@ -294,7 +294,7 @@ The buy wallet's key lives in the OS keychain via `@celo/buy`; the ERC-8004 regi
 - **Gas price spike:** even a 10× spike keeps the whole morning's on-chain costs under ~$0.10 (§3.3).
 - **Forno rate limits:** real but unlikely to bite a single agent; Chainstack free tier (hackathon offer) is the fallback — claiming it is a signup step, so only do it if Forno actually fails.
 - **Node version:** `@celo/buy` needs Node 22+; verify before relying on it.
-- **Ripio/Textile tracks:** not applicable — they need LatAm currency context, KYB-gated ramps (Ripio B2B) or FX capital; Build with buy is the only track compatible with Pintu's situation, confirming the earlier intended-track note.
+- **Ripio/Textile tracks:** not applicable — they need LatAm currency context, KYB-gated ramps (Ripio B2B) or FX capital; Build with buy is the only track compatible with the maintainer's situation, confirming the earlier intended-track note.
 
 ---
 

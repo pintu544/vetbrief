@@ -1,6 +1,6 @@
 # TASKS — VetBrief (Mon 9 Nov 2026; hard close 14:30 IST)
 
-## Sunday build (8 Nov — done ahead of the Monday slices, at Pintu's call)
+## Sunday build (8 Nov — done ahead of the Monday slices, at the maintainer's call)
 - [x] Scaffold the single-package TypeScript project: wallet.ts (attribution-wrapped
       viem client), identity.ts, buy.ts (quote → cap/allowlist → pay → receipts over the
       project-local @celo/buy CLI), sources.ts (sanctions flag OFF), brief.ts, bot.ts
@@ -33,7 +33,7 @@
       artefacts are pending).
 
 ## Slice 0 — De-risk (09:00–09:30)
-- [x] Open Pintu's logged-in Loops space; create the project, track = Build with buy,
+- [x] Open the maintainer's logged-in Loops space; create the project, track = Build with buy,
       read EVERY submission field; note required fields in research.md.
       Done means: no unknown required field remains.
       (Done 8 Nov: required fields are only project name, description, 1–4 screenshots,
@@ -52,7 +52,7 @@
 
 ## Slice 1 — Funding + buy pipeline (09:30–10:45)
 - [ ] Fund: smallest onramp.money USDC purchase (~$5), Celo network verified in the
-      widget before paying. Pintu in parallel: Self app USA₮ faucet claim.
+      widget before paying. the maintainer in parallel: Self app USA₮ faucet claim.
       Done means: spendable mainnet balance visible on Celoscan.
 - [ ] Build `buy.ts` (quote → cap/allowlist check → pay → receipts) and sandbox-rehearse
       the gateway calls end to end. Done means: a sandbox brief's data sections return
@@ -65,11 +65,11 @@
 - [ ] Register ERC-8004 identity on mainnet via the attribution-wrapped client; agentId
       from the `Registered` event; verify on 8004scan.
 - [ ] `bot.ts` live: /vet, 10-brief trial cap, requester logging, faucet help text.
-      Draft the event-Telegram, Celo Forum and X posts (Pintu approves before posting).
+      Draft the event-Telegram, Celo Forum and X posts (the maintainer approves before posting).
       Done means: bot answers a test /vet from a second Telegram account.
 
 ## Slice 3 — Users + stretch (12:30–13:30)
-- [ ] Post the bot (Pintu's one-tap approvals) and serve real briefs; log every
+- [ ] Post the bot (the maintainer's one-tap approvals) and serve real briefs; log every
       independent requester into the receipts index.
 - [ ] STRETCH, only if the x402 key arrived and settle verifies: ship `api.ts` paid
       endpoint; otherwise record it as designed-not-shipped in the README.

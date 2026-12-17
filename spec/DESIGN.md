@@ -52,5 +52,5 @@ services, amounts, tx hashes, Celoscan links) rendered into the README at submit
 3. Submission form has an unknown required field. First 15 minutes Monday: open the
    logged-in space, create the project, read every field.
 4. No independent users by 14:30. Bot live by ~12:30, posts drafted during the build and
-   posted on Pintu's approval the moment the bot is live; trial cap sized so the budget
+   posted on the maintainer's approval the moment the bot is live; trial cap sized so the budget
    survives real interest.

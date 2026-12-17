@@ -35,10 +35,10 @@ printed. ERC-8021 attribution suffix (celo_a0202d2af02f) wired into the viem cli
 the first transaction — it cannot be backfilled. Submission also states the wallet address
 and the tx table (FAQ vs JUDGING contradiction: do both).
 
-**Q6. Funding, given Pintu has no wallet and no crypto?**
+**Q6. Funding, given the maintainer has no wallet and no crypto?**
 Primary: smallest onramp.money USDC purchase delivered on the Celo network to the agent
 wallet (network + INR/UPI verified in the widget BEFORE paying). Budget: buy about $5 of
-USDC — roughly 60 briefs of headroom; actual spend target under $1. Parallel, Pintu-only:
+USDC — roughly 60 briefs of headroom; actual spend target under $1. Parallel, owner-only:
 Self app USA₮ faucet claim as backup. Hard stop: no spendable mainnet balance by 13:00 IST
 Monday means no valid entry; we stop, we never file testnet artefacts.
 
@@ -48,7 +48,7 @@ allowlist only, quote before every pay, no blind retry on a failed paid call.
 
 **Q8. How do independent users happen, honestly?**
 The bot goes live before the submission, posted in the event Telegram, the Celo Forum and
-X (drafts prepared by Muse, posted on Pintu's one-tap approval). Participants' wallets are
+X (drafts prepared by Muse, posted on the maintainer's one-tap approval). Participants' wallets are
 textbook independent users; trial briefs are sponsored by the agent (signers count even
 with sponsored gas) and every requester is logged. Paid-mode users fund themselves via the
 USA₮ faucet link in the bot's help text. We never fund a user wallet — that would
